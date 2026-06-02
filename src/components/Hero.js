@@ -64,10 +64,9 @@ export default function Hero() {
       </AnimatePresence>
 
       {/* Dark overlay gradient for text readability */}
-      <div style={{
+      <div className="hero-overlay" style={{
         position: 'absolute',
         inset: 0,
-        background: 'linear-gradient(90deg, rgba(10,31,60,0.82) 0%, rgba(10,31,60,0.55) 55%, rgba(10,31,60,0.2) 100%)',
         zIndex: 1,
       }} />
 
@@ -212,32 +211,34 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Slide indicators — bottom right */}
-        <div style={{
-          position: 'absolute',
-          bottom: '36px',
-          right: '24px',
-          display: 'flex',
-          gap: '8px',
-          alignItems: 'center',
-        }}>
-          {SLIDES.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setSlide(i)}
-              style={{
-                width: i === slide ? '28px' : '8px',
-                height: '8px',
-                borderRadius: '4px',
-                border: 'none',
-                cursor: 'pointer',
-                background: i === slide ? '#fff' : 'rgba(255,255,255,0.35)',
-                padding: 0,
-                transition: 'all 0.3s ease',
-              }}
-            />
-          ))}
-        </div>
+      </div>
+
+      {/* Slide indicators — anchored to section bottom-right */}
+      <div style={{
+        position: 'absolute',
+        bottom: '36px',
+        right: '24px',
+        display: 'flex',
+        gap: '8px',
+        alignItems: 'center',
+        zIndex: 3,
+      }}>
+        {SLIDES.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setSlide(i)}
+            style={{
+              width: i === slide ? '28px' : '8px',
+              height: '8px',
+              borderRadius: '4px',
+              border: 'none',
+              cursor: 'pointer',
+              background: i === slide ? '#fff' : 'rgba(255,255,255,0.35)',
+              padding: 0,
+              transition: 'all 0.3s ease',
+            }}
+          />
+        ))}
       </div>
 
       <style>{`
@@ -247,7 +248,13 @@ export default function Hero() {
           -webkit-text-fill-color: transparent;
           background-clip: text;
         }
+        .hero-overlay {
+          background: linear-gradient(90deg, rgba(10,31,60,0.82) 0%, rgba(10,31,60,0.55) 55%, rgba(10,31,60,0.2) 100%);
+        }
         @media (max-width: 640px) {
+          .hero-overlay {
+            background: linear-gradient(to bottom, rgba(10,31,60,0.45) 0%, rgba(10,31,60,0.72) 45%, rgba(10,31,60,0.88) 100%) !important;
+          }
           #hero h1 { font-size: clamp(36px, 10vw, 52px) !important; }
           #hero p { font-size: 15px !important; }
           #hero a { font-size: 13px !important; padding: 12px 18px !important; }
