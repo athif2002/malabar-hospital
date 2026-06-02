@@ -29,6 +29,9 @@ function App() {
         <Insurance />
       </main>
       <Footer />
+      <div style={{ background: '#111', color: '#0f0', textAlign: 'center', padding: '6px', fontSize: '11px', fontFamily: 'monospace', letterSpacing: '0.05em' }}>
+        DEBUG MODE — overflow fix v2
+      </div>
     </div>
   );
 }
