@@ -1,23 +1,34 @@
-import logo from './logo.svg';
+import React, { useState, useEffect } from 'react';
 import './App.css';
-
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import Departments from './components/Departments';
+import Doctors from './components/Doctors';
+import WhyUs from './components/WhyUs';
+import Appointment from './components/Appointment';
+import Insurance from './components/Insurance';
+import Footer from './components/Footer';
 function App() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <Navbar scrolled={scrolled} />
+      <main>
+        <Hero />
+        <Departments />
+        <Doctors />
+        <WhyUs />
+        <Appointment />
+        <Insurance />
+      </main>
+      <Footer />
     </div>
   );
 }
